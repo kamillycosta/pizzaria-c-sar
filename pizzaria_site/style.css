@@ -1,0 +1,504 @@
+/* =========================================================
+   THEME FUTURISTA PIZZA CÉSAR (Preto + Vermelho Neon)
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;800&display=swap');
+
+:root{
+  --bg:#060606;
+  --panel:#0f0f11;
+  --card:#121214;
+  --accent:#ff2e2e;      
+  --accent-2:#ff5a5a;
+  --muted:#bdbdbd;
+  --glass: rgba(255,255,255,0.02);
+  --radius:12px;
+  --shadow: 0 12px 40px rgba(0,0,0,0.7);
+}
+
+/* RESET */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Inter',system-ui,Roboto,Arial}
+
+/* BG */
+body{
+  background:var(--bg) url("imgs/fundo.jpg") center/cover fixed no-repeat;
+  color:var(--muted);
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0.15));
+  backdrop-filter: blur(6px);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 20px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:52px;
+  height:52px;
+  object-fit:contain;
+  border-radius:10px;
+  filter: drop-shadow(0 0 12px var(--accent));
+}
+
+.brand-text h1{
+  font-family:'Poppins';
+  color:#fff;
+  font-size:18px;
+}
+
+.brand-text .slogan{
+  color:var(--accent);
+  font-size:12px;
+}
+
+/* MENU */
+.nav a{
+  color:#eee;
+  margin-left:18px;
+  text-decoration:none;
+  font-weight:600;
+  opacity:0.95;
+}
+
+.nav .nav-cta{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  padding:8px 12px;
+  border-radius:12px;
+  color:white;
+  box-shadow:0 8px 30px rgba(255,40,40,0.15);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  padding:40px 0;
+}
+
+.hero-inner{
+  display:flex;
+  gap:28px;
+  align-items:center;
+}
+
+.hero-left{flex:1;}
+
+.hero-title{
+  font-family:'Poppins';
+  color:#fff;
+  font-size:34px;
+  margin-bottom:8px;
+  text-shadow:0 0 8px var(--accent);
+}
+
+.hero-sub{margin-bottom:16px;}
+
+.btn{
+  display:inline-block;
+  padding:11px 16px;
+  border-radius:12px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.btn-primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  box-shadow:0 14px 40px rgba(255,50,50,0.14);
+}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.12);
+  color:var(--muted);
+}
+
+/* VISUAL CARD */
+.visual-card{
+  width:420px;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.18));
+}
+
+.visual-card img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+
+/* =========================================================
+   FEATURES  (3 cards)
+   ========================================================= */
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:18px;
+}
+
+.fcard{
+  padding:16px;
+  text-align:center;
+  border-radius:12px;
+  background:var(--glass);
+  box-shadow:var(--shadow);
+}
+
+.fcard h3{color:#fff}
+
+/* =========================================================
+   GRID UNIVERSAL
+   ========================================================= */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+/* =========================================================
+   CARD GENÉRICO (usado no Cardápio)
+   ========================================================= */
+.card{
+  background:var(--glass);
+  padding:15px;
+  border-radius:18px;
+  box-shadow:0 0 15px var(--accent);
+  backdrop-filter: blur(4px);
+  text-align:center;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:scale(1.04);
+  box-shadow:0 0 22px var(--accent-2);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+.card h3{color:#fff;font-size:20px}
+.card p{color:var(--accent);font-size:18px;font-weight:bold}
+
+/* =========================================================
+   WHATSAPP FLOAT
+   ========================================================= */
+.whatsapp-float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:linear-gradient(90deg,#25D366,#128C7E);
+  color:white;
+  padding:12px 14px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  z-index:100;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer{
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+  color:var(--muted);
+}
+
+.rodape{
+  text-align:center;
+  color:white;
+  padding:20px;
+  margin-top:20px;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media(max-width:980px){
+  .hero-inner{flex-direction:column}
+  .visual-card{width:100%}
+}
+
+@media(max-width:520px){
+  .hero-title{font-size:24px}
+}
+/* --- CARD ESTILO IFOOD --- */
+.menu-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #1c1c1c;
+  box-shadow: 0 4px 15px #0005;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #0007;
+}
+
+/* Imagem */
+.menu-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* Nome e preço */
+.mi-body {
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mi-body strong {
+  font-size: 1.05rem;
+  color: #fff;
+}
+.mi-body small {
+  color: #cfcfcf;
+}
+
+/* --- CONTROLADOR DE QUANTIDADE --- */
+.qty-controller {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: #0008;
+  padding: 6px 10px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.btn-qty {
+  border: none;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: #fff;
+  background: #e52d2d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-qty:active {
+  transform: scale(0.85);
+}
+
+.qty-value {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* --- DESTAQUE QUANDO TEM QUANTIDADE --- */
+.menu-item.active {
+  outline: 2px solid #e52d2d;
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px #0009;
+  transition: 0.2s;
+}
+/* GRID DAS BEBIDAS */
+.drink-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ITEM DA BEBIDA */
+.drink-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1c1c1c;
+  padding: 12px 16px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0005;
+  transition: 0.2s;
+}
+
+.drink-item.active {
+  outline: 2px solid #e52d2d;
+  transform: translateY(-3px);
+}
+
+.drink-name {
+  color: #fff;
+  font-size: 1rem;
+}
+
+/* CONTROLADOR (+ / –) */
+.drink-qty-controller {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drink-qty-value {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+}
+/* ===================== CARRINHO LATERAL ===================== */
+
+.side-cart {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 320px;
+  height: calc(100vh - 100px);
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 20px #0007;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 999;
+  overflow-y: auto;
+}
+
+.side-cart h3 {
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.cart-items {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  background: #2a2a2a;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.cart-item strong {
+  color: #fff;
+}
+
+.cart-item small {
+  color: #ccc;
+}
+
+.empty-cart {
+  color: #888;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.cart-total {
+  background: #222;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.cart-total p,
+.cart-total h4 {
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  margin: 6px 0;
+}
+
+.cart-checkout-btn {
+  margin-top: 15px;
+  width: 100%;
+}
+/* ===================== CARRINHO DESLIZANTE ===================== */
+
+.side-cart {
+  position: fixed;
+  top: 0;
+  right: -350px; /* escondido fora da tela */
+  width: 320px;
+  height: 100vh;
+  background: #1a1a1a;
+  border-left: 2px solid #e52d2d;
+  box-shadow: -4px 0 15px #0006;
+  padding: 20px;
+  transition: right .3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-cart.open {
+  right: 0; /* aparece */
+}
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  backdrop-filter: blur(2px);
+  z-index: 900;
+  display: none;
+}
+
+.cart-overlay.show {
+  display: block;
+}
+.menu-item .qty-controls {
+    top: 10px;   /* antes devia ser menos, coloque 10–15px */
+    right: 10px;
+}
+.btn-voltar {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.btn-voltar:hover {
+  background: #c0392b;
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pedir - Pizza César</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos mínimos para visual funcionar sem style.css */
+    body{font-family:system-ui,Arial;margin:0;background:#0f0f0f;color:#fff}
+    .container{max-width:1100px;margin:24px auto;padding:0 16px}
+    .grid{display:flex;gap:20px;align-items:flex-start}
+    .col-left{flex:1}
+    .col-right{width:360px}
+    .card{background:#161616;padding:14px;border-radius:10px}
+    .menu-grid{display:flex;flex-wrap:wrap;gap:12px}
+    .menu-item{width:220px;background:#1b1b1b;padding:10px;border-radius:8px}
+    img{width:100%;height:120px;object-fit:cover;border-radius:6px}
+    .qty-controller,.drink-qty-controller{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+    .btn-qty{background:#333;border:none;color:#fff;padding:6px 8px;border-radius:6px;cursor:pointer}
+    .qty-value{min-width:20px;text-align:center;display:inline-block}
+    select,input{width:100%;padding:6px;border-radius:6px;border:1px solid #333;background:#fff;color:#000;margin-top:6px}
+    .mi-body{margin-top:8px}
+    .summary p{margin:8px 0;color:#ddd}
+    .checkout-actions{display:flex;gap:8px;margin-top:12px}
+    .btn{padding:10px;border-radius:8px;cursor:pointer;border:none}
+    .btn-primary{background:#25d366;color:#000}
+    .btn-outline{background:transparent;border:1px solid #444;color:#fff}
+    .btn-whatsapp{background:#128C7E;color:#fff}
+    #confirmBox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:999}
+    #confirmContent{background:#fff;color:#111;padding:20px;border-radius:10px;max-width:420px;width:92%}
+    pre{white-space:pre-wrap;font-family:inherit}
+  </style>
+</head>
+
+<body class="theme-dark">
+
+<header class="site-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <img src="imgs/logo.png" alt="Pizza César" style="width:56px;height:56px;border-radius:8px">
+      <div>
+        <h1 style="margin:0">Pizza <span style="color:#ffd166">César</span></h1>
+        <small style="color:#bbb">Onde impera o sabor</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container page-pedido">
+
+  <h2 style="margin-bottom:12px">Monte seu pedido</h2>
+
+  <section class="grid grid-pedido">
+
+    <!-- COLUNA ESQUERDA -->
+    <div class="col-left">
+
+      <!-- PIZZAS -->
+      <div class="card">
+        <h3>Escolha suas pizzas</h3>
+
+        <div class="menu-grid">
+
+          <!-- Margherita -->
+          <div class="menu-item" data-name="Marguerita" data-price="39.90">
+            <img src="imgs/marguerita.jpg" alt="Marguerita">
+            <label>Formato:</label>
+            <select class="half-select">
+              <option value="inteira">Inteira</option>
+              <option value="metade">Meia / metade</option>
+            </select>
+
+            <label>Borda:</label>
+            <select class="borda-select">
+              <option value="" data-preco="0">Sem borda</option>
+              <option value="Chocolate" data-preco="10">Chocolate — R$10,00</option>
+              <option value="Nutella" data-preco="20">Nutella — R$20,00</option>
+              <option value="Catupiry" data-preco="6">Catupiry — R$6,00</option>
+              <option value="Doce de Leite" data-preco="6">Doce de Leite — R$6,00</option>
+              <option value="Cheddar" data-preco="6">Cheddar — R$6,00</option>
+            </select>
+
+            <div class="qty-controller">
+              <button class="btn-qty minus">–</button>
+              <span class="qty-value">0</span>
+              <button class="btn-qty plus">+</button>
+            </div>
+
+            <div class="mi-body">
+              <strong>Marguerita</strong><br><small>R$39,90</small>
+            </div>
+
+            <input class="mi-qty" type="number" value="0" hidden>
+          </div>
+
+          <!-- Calabresa -->
+          <div class="menu-item" data-name="Calabresa" data-price="42.90">
+            <img src="imgs/calabresa.jpg" alt="Calabresa">
+            <label>Formato:</label>
+            <select class="half-select">
+              <option value="inteira">Inteira</option>
+              <option value="metade">Meia / metade</option>
+            </select>
+
+            <label>Borda:</label>
+            <select class="borda-select">
+              <option value="" data-preco="0">Sem borda</option>
+              <option value="Chocolate" data-preco="10">Chocolate — R$10,00</option>
+              <option value="Nutella" data-preco="20">Nutella — R$20,00</option>
+              <option value="Catupiry" data-preco="6">Catupiry — R$6,00</option>
+              <option value="Doce de Leite" data-preco="6">Doce de Leite — R$6,00</option>
+              <option value="Cheddar" data-preco="6">Cheddar — R$6,00</option>
+            </select>
+
+            <div class="qty-controller">
+              <button class="btn-qty minus">–</button>
+              <span class="qty-value">0</span>
+              <button class="btn-qty plus">+</button>
+            </div>
+
+            <div class="mi-body">
+              <strong>Calabresa</strong><br><small>R$42,90</small>
+            </div>
+
+            <input class="mi-qty" type="number" value="0" hidden>
+          </div>
+
+          <!-- Portuguesa -->
+          <div class="menu-item" data-name="Portuguesa" data-price="45.90">
+            <img src="imgs/portuguesa.jpg" alt="Portuguesa">
+            <label>Formato:</label>
+            <select class="half-select">
+              <option value="inteira">Inteira</option>
+              <option value="metade">Meia / metade</option>
+            </select>
+
+            <label>Borda:</label>
+            <select class="borda-select">
+              <option value="" data-preco="0">Sem borda</option>
+              <option value="Chocolate" data-preco="10">Chocolate — R$10,00</option>
+              <option value="Nutella" data-preco="20">Nutella — R$20,00</option>
+              <option value="Catupiry" data-preco="6">Catupiry — R$6,00</option>
+              <option value="Doce de Leite" data-preco="6">Doce de Leite — R$6,00</option>
+              <option value="Cheddar" data-preco="6">Cheddar — R$6,00</option>
+            </select>
+
+            <div class="qty-controller">
+              <button class="btn-qty minus">–</button>
+              <span class="qty-value">0</span>
+              <button class="btn-qty plus">+</button>
+            </div>
+
+            <div class="mi-body">
+              <strong>Portuguesa</strong><br><small>R$45,90</small>
+            </div>
+
+            <input class="mi-qty" type="number" value="0" hidden>
+          </div>
+
+          <!-- Frango com Catupiry -->
+          <div class="menu-item" data-name="Frango com Catupiry" data-price="46.90">
+            <img src="imgs/frango.jpg" alt="Frango">
+            <label>Formato:</label>
+            <select class="half-select">
+              <option value="inteira">Inteira</option>
+              <option value="metade">Meia / metade</option>
+            </select>
+
+            <label>Borda:</label>
+            <select class="borda-select">
+              <option value="" data-preco="0">Sem borda</option>
+              <option value="Chocolate" data-preco="10">Chocolate — R$10,00</option>
+              <option value="Nutella" data-preco="20">Nutella — R$20,00</option>
+              <option value="Catupiry" data-preco="6">Catupiry — R$6,00</option>
+              <option value="Doce de Leite" data-preco="6">Doce de Leite — R$6,00</option>
+              <option value="Cheddar" data-preco="6">Cheddar — R$6,00</option>
+            </select>
+
+            <div class="qty-controller">
+              <button class="btn-qty minus">–</button>
+              <span class="qty-value">0</span>
+              <button class="btn-qty plus">+</button>
+            </div>
+
+            <div class="mi-body">
+              <strong>Frango com Catupiry</strong><br><small>R$46,90</small>
+            </div>
+
+            <input class="mi-qty" type="number" value="0" hidden>
+          </div>
+
+          <!-- Quatro Queijos -->
+          <div class="menu-item" data-name="Quatro Queijos" data-price="47.90">
+            <img src="imgs/quatroqueijos.jpg" alt="Quatro Queijos">
+            <label>Formato:</label>
+            <select class="half-select">
+              <option value="inteira">Inteira</option>
+              <option value="metade">Meia / metade</option>
+            </select>
+
+            <label>Borda:</label>
+            <select class="borda-select">
+              <option value="" data-preco="0">Sem borda</option>
+              <option value="Chocolate" data-preco="10">Chocolate — R$10,00</option>
+              <option value="Nutella" data-preco="20">Nutella — R$20,00</option>
+              <option value="Catupiry" data-preco="6">Catupiry — R$6,00</option>
+              <option value="Doce de Leite" data-preco="6">Doce de Leite — R$6,00</option>
+              <option value="Cheddar" data-preco="6">Cheddar — R$6,00</option>
+            </select>
+
+            <div class="qty-controller">
+              <button class="btn-qty minus">–</button>
+              <span class="qty-value">0</span>
+              <button class="btn-qty plus">+</button>
+            </div>
+
+            <div class="mi-body">
+              <strong>Quatro Queijos</strong><br><small>R$47,90</small>
+            </div>
+
+            <input class="mi-qty" type="number" value="0" hidden>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="drink-grid" style="flex:0 0 220px">
+      <div class="card">
+        <h4>Bebidas</h4>
+
+        <div class="drink-item" data-name="Coca-Cola 2L" data-price="12">
+          <span>Coca-Cola 2L — R$12</span>
+          <div class="drink-qty-controller">
+            <button class="btn-qty drink-minus">–</button>
+            <span class="drink-qty-value">0</span>
+            <button class="btn-qty drink-plus">+</button>
+          </div>
+          <input class="drink-qty" type="number" value="0" hidden>
+        </div>
+
+        <div class="drink-item" data-name="Guaraná 2L" data-price="10" style="margin-top:8px">
+          <span>Guaraná 2L — R$10</span>
+          <div class="drink-qty-controller">
+            <button class="btn-qty drink-minus">–</button>
+            <span class="drink-qty-value">0</span>
+            <button class="btn-qty drink-plus">+</button>
+          </div>
+          <input class="drink-qty" type="number" value="0" hidden>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <aside class="col-right">
+      <div class="card">
+        <h3>Dados do pedido</h3>
+
+        <label>Nome</label>
+        <input id="nome" type="text" placeholder="Seu nome">
+
+        <label>Telefone</label>
+        <input id="telefone" type="tel" placeholder="(61) 9xxxx-xxxx">
+
+        <label>Entrega ou Retirada?</label>
+        <select id="tipoEntrega">
+          <option value="entrega">Entrega</option>
+          <option value="retirada">Retirada</option>
+        </select>
+
+        <div id="enderecoBox" style="margin-top:8px">
+          <label>Região (taxa)</label>
+          <select id="regiao">
+            <option value="">-- selecione --</option>
+            <option value="sudoeste" data-taxa="4">Sudoeste — R$4</option>
+            <option value="centro" data-taxa="5">Centro — R$5</option>
+            <option value="sul" data-taxa="7">Sul — R$7</option>
+            <option value="norte" data-taxa="10">Norte — R$10</option>
+            <option value="leste" data-taxa="8">Leste — R$8</option>
+          </select>
+
+          <label>Endereço completo</label>
+          <input id="endereco" type="text" placeholder="Rua, nº, complemento, bairro">
+        </div>
+
+        <label>Pagamento</label>
+        <select id="pagamento">
+          <option value="">-- escolha --</option>
+          <option>Crédito</option>
+          <option>Débito</option>
+          <option>PIX</option>
+          <option>Dinheiro</option>
+        </select>
+
+        <div class="summary" style="margin-top:12px">
+          <p id="itensResumo">Itens: —</p>
+          <p id="taxaResumo">Taxa: R$ 0,00</p>
+          <p id="totalResumo"><strong>Total: R$ 0,00</strong></p>
+        </div>
+
+        <div class="checkout-actions">
+          <button id="btnAddCart" class="btn btn-outline">Atualizar carrinho</button>
+          <button id="btnFinalizar" class="btn btn-primary">Finalizar pedido</button>
+          <button id="btnWhats" class="btn-whatsapp">Enviar WhatsApp</button>
+        </div>
+      </div>
+    </aside>
+
+  </section>
+
+</main>
+
+<!-- POPUP DE CONFIRMAÇÃO -->
+<div id="confirmBox" aria-hidden="true">
+  <div id="confirmContent">
+    <h3>Resumo final</h3>
+    <pre id="confirmText">Carregando...</pre>
+    <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+      <button id="confirmWhats" class="btn btn-primary">Enviar no WhatsApp</button>
+      <button id="novoPedido" class="btn btn-outline">Novo pedido</button>
+      <button id="confirmClose" class="btn btn-outline">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<button class="btn-voltar" onclick="history.back()">← Voltar</button>
+
